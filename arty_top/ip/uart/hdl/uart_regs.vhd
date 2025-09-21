@@ -163,7 +163,7 @@ begin
    process (all) begin
       for i in 0 to wrCE'length-1 loop
          if (to_integer(unsigned(s_axi_awaddr(C_S_AXI_ADDR_WIDTH-1 downto 2))) = i and
-             s_axi_awready = '1') then
+             s_axi_awready = '1' and s_axi_awaddr(14) = '0') then
             wrCE(i) <= '1';
          else
             wrCE(i) <= '0';
@@ -171,7 +171,7 @@ begin
       end loop;
       for i in 0 to rdCE'length-1 loop
          if (to_integer(unsigned(s_axi_araddr(C_S_AXI_ADDR_WIDTH-1 downto 2))) = i and
-             (s_axi_rvalid = '1' or s_axi_rready = '1')) then
+             (s_axi_rvalid = '1' or s_axi_rready = '1') and s_axi_araddr(14) = '0') then
             rdCE(i) <= '1';
          else
             rdCE(i) <= '0';
